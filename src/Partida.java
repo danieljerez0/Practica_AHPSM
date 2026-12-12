@@ -1,6 +1,8 @@
 import java.util.Random;
 
 public class Partida {
+	
+	public static int MAX_ERRORES = 6;
 
 	private static String[] ListaPalabras = {
 			"ordenador", "software", "hardware", "variable", "compilador", "clase", "metodo", "funcion"
@@ -8,6 +10,7 @@ public class Partida {
 	
 	private String palabra;
 	private boolean[] encontradas;
+	private int nErrores;
 	
 	public Partida() {
 		int num = new Random().nextInt(ListaPalabras.length);
@@ -17,6 +20,7 @@ public class Partida {
 	public Partida(String palabra) {
 		this.palabra= palabra.toLowerCase();
 		this.encontradas = new boolean[palabra.length()];
+		this.nErrores=0;
 	}
 	
 	public String representarPalabra() {
@@ -42,6 +46,14 @@ public class Partida {
 		return palabra;
 	}
 	
+	public int getNumErrores() {
+		return nErrores;
+	}
+	
+	public int getErroresRestantes() {
+		return MAX_ERRORES - nErrores;
+	}
+	
 	/**
 	 * Recibe una letra y descubre todas sus posiciones
 	 * @param letra
@@ -57,6 +69,9 @@ public class Partida {
 				acierto = true;
 			}
 		}
+		
+		if(!acierto) nErrores++;
+		
 		return acierto;
 	}
 	
@@ -65,5 +80,39 @@ public class Partida {
 			if(!d) return false;
 		}
 		return true;
+	}
+	
+	public boolean quedanIntentos() {
+		return nErrores >= MAX_ERRORES;
+	}
+	
+	public String representarAhorcado() {
+		char cabeza, tronco, brazoIzq, brazoDer, piernaIzq, piernaDer;
+		
+		if(nErrores >=1) cabeza = 'O';
+		else cabeza = ' ';
+		
+		if(nErrores >=2) tronco = '|';
+		else tronco = ' ';
+		
+		if(nErrores >=3) brazoIzq = '/';
+		else brazoIzq = ' ';
+		
+		if(nErrores >=4) brazoDer = '\\';
+		else brazoDer = ' ';
+		
+		if(nErrores >=5) piernaIzq = '/';
+		else piernaIzq = ' ';
+		
+		if(nErrores >=6) piernaDer = '\\';
+		else piernaDer = ' ';
+		
+		return "  +---+\n" +
+			   "  |   |\n" +
+			   "  " + cabeza + "   |\n" +
+			   " " + brazoIzq + tronco + brazoDer + "  |\n" +
+			   " " + piernaIzq + " " + piernaDer + "  |\n" +
+			   "      |\n" +
+			   "=========";
 	}
 }

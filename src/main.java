@@ -7,8 +7,13 @@ public class main {
 		Partida partida = new Partida();
 		
 		System.out.println("====== JUEGO DEL AHORCADO ======");
-		while(!partida.esCompleta()) {
+		while(!partida.esCompleta() && !partida.quedanIntentos()) {
+			
+			System.out.println("-----------------------------------------------------------");
+			System.out.println("\n" + partida.representarAhorcado());
 			System.out.println("\n" + partida.representarPalabra());
+			
+			System.out.println("Intentos restantes: " + partida.getErroresRestantes());
 			System.out.print("Introduce una letra: ");
 			String entrada = sc.nextLine().trim();
 			
@@ -18,14 +23,18 @@ public class main {
 			}
 			
 			if(partida.adivinarLetra(entrada.charAt(0))) {
-				System.out.println("Acierto");
+				System.out.println("Acierto.");
 			}
 			else {
 				System.out.println("Esa letra no está en la palabra.");
 			}
+
 		}
-		
-		System.out.println("\n" + "La palabra era: "+ partida.representarPalabra());
+
+		System.out.println("-----------------------------------------------------------");
+		System.out.println("\n" + partida.representarAhorcado());		
+		System.out.println("\n" + "La palabra era: "+ partida.getPalabra());
+		System.out.println("Numero de errores: " + partida.getNumErrores());
 		sc.close();
 		
 	}
