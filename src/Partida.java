@@ -41,4 +41,29 @@ public class Partida {
 	public String getPalabra() {
 		return palabra;
 	}
+	
+	/**
+	 * Recibe una letra y descubre todas sus posiciones
+	 * @param letra
+	 * @return true si la letra está en la palabra
+	 */
+	public boolean adivinarLetra(char letra) {
+		letra = Character.toLowerCase(letra);
+		boolean acierto= false;
+		
+		for(int i=0; i<palabra.length(); i++) {
+			if(palabra.charAt(i) == letra) {
+				encontradas[i] = true;
+				acierto = true;
+			}
+		}
+		return acierto;
+	}
+	
+	public boolean esCompleta() {
+		for(boolean d : encontradas) {
+			if(!d) return false;
+		}
+		return true;
+	}
 }
