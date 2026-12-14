@@ -32,9 +32,15 @@ public class main {
 		}
 
 		System.out.println("-----------------------------------------------------------");
-		System.out.println("\n" + partida.representarAhorcado());		
-		System.out.println("\n" + "La palabra era: "+ partida.getPalabra());
-		System.out.println("Numero de errores: " + partida.getNumErrores());
+		System.out.println("\n" + partida.representarAhorcado());	
+		
+		if(partida.esCompleta()) {
+			System.out.println("¡VICTORIA! Has adivinado la palabra: " + partida.getPalabra());
+			System.out.println("Numero de errores: " + partida.getNumErrores());			
+		}
+		else {
+			System.out.println("DERROTA. Has agotado los intentos. La palabra era: " + partida.getPalabra());
+		}
 		sc.close();
 		
 	}
