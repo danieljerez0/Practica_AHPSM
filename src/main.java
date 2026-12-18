@@ -105,7 +105,7 @@ public class main {
 			
 			System.out.println("Intentos restantes: " + partida.getErroresRestantes());
 			
-			if(partida.getLetrasUsadas().isEmpty()) {
+			if(!partida.getLetrasUsadas().isEmpty()) {
 				System.out.println("Letras usadas: " + partida.getLetrasUsadas());
 			}
 			

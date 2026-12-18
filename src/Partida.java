@@ -65,6 +65,9 @@ public class Partida {
 	 */
 	public boolean adivinarLetra(char letra) {
 		letra = Character.toLowerCase(letra);
+		if(letrasUsadas.contains(letra)) return false;
+		
+		letrasUsadas.add(letra);
 		boolean acierto= false;
 		
 		for(int i=0; i<palabra.length(); i++) {
