@@ -1,4 +1,6 @@
 import java.util.Random;
+import java.util.Set;
+import java.util.TreeSet;
 
 public class Partida {
 	
@@ -11,6 +13,8 @@ public class Partida {
 	private String palabra;
 	private boolean[] encontradas;
 	private int nErrores;
+	
+	private Set<Character> letrasUsadas = new TreeSet<>();
 	
 	public Partida() {
 		int num = new Random().nextInt(ListaPalabras.length);
@@ -125,5 +129,18 @@ public class Partida {
 		}
 		
 		return true;
+	}
+	
+	public boolean letraYaUsada(char letra) {
+		return letrasUsadas.contains(Character.toLowerCase(letra));
+	}
+	
+	public String getLetrasUsadas() {
+		StringBuilder sb = new StringBuilder();
+		for(char c : letrasUsadas) {
+			sb.append(c).append(' ');
+		}
+		
+		return sb.toString().trim();
 	}
 }
