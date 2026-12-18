@@ -104,6 +104,11 @@ public class main {
 			System.out.println("\n" + partida.representarPalabra());
 			
 			System.out.println("Intentos restantes: " + partida.getErroresRestantes());
+			
+			if(partida.getLetrasUsadas().isEmpty()) {
+				System.out.println("Letras usadas: " + partida.getLetrasUsadas());
+			}
+			
 			System.out.print("Introduce una letra: ");
 			String entrada = sc.nextLine().trim();
 			
@@ -112,7 +117,12 @@ public class main {
 				continue;
 			}
 			
-			if(partida.adivinarLetra(entrada.charAt(0))) {
+			char letra= entrada.charAt(0);
+			if(partida.letraYaUsada(letra)) {
+				System.out.println("Ya habías introducido la letra '" + letra + "'.No pierdes ningún intento");
+			}
+			
+			if(partida.adivinarLetra(letra)) {
 				System.out.println("Acierto.");
 			}
 			else {
