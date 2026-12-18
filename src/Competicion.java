@@ -12,7 +12,7 @@ public class Competicion {
 	}
 	
 	public int getPartidaActual(){
-		return partidasJugadas;
+		return partidasJugadas+1;
 	}
 	
 	public Jugador getPropone() {
