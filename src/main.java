@@ -39,30 +39,28 @@ public class main {
 	private static void modoCompeticion(Scanner sc) {
 		Jugador j1 = new Jugador(pedirNombre(sc,1));		
 		Jugador j2 = new Jugador(pedirNombre(sc,2));
+		Competicion competicion = new Competicion(j1, j2);
 		
-		for(int ronda=1; ronda <= 5; ronda++){
-			Jugador propone, adivina;
+		while(!competicion.haTerminado()) {
+			Jugador propone = competicion.getPropone();
+			Jugador adivina = competicion.getAdivina();
 			
-			if(ronda % 2 ==1) propone= j1;
-			else propone= j2;
-			
-			if(ronda % 2 ==1) adivina= j2;
-			else adivina= j1;
-			
-			System.out.println("\n---Partida " + ronda + " de 5-------------------------------------------");
+			System.out.println("\n---Partida " + competicion.getPartidaActual() + " de " + competicion.TOTAL_PARTIDAS + "-------------------------------------------");
 			System.out.println("Propone: " + propone.getNombre());
 			System.out.println("Adivina: " + adivina.getNombre());
 			
 			Partida partida = new Partida(pedirPalabra(sc, propone));
 			boolean resultado = jugar(sc, partida);
 			
-			Jugador ganador;
-			if(resultado) ganador= adivina;
-			else ganador = propone;
-			
+			Jugador ganador = competicion.registrarResultado(resultado);
 			System.out.println("La palabra era: " + partida.getPalabra());
 			System.out.println("Gana la partida: " + ganador.getNombre());
+			System.out.println("Marcador: " + competicion.getMarcador());
 		}
+		
+		System.out.println();
+		System.out.println("====== GANADOR DE LA COMPETICION: " + competicion.getGanador().getNombre());
+		System.out.println("Resultado final: " + competicion.getMarcador());
 	}
 	
 	private static String pedirNombre(Scanner sc, int numero) {
