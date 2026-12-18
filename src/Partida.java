@@ -115,4 +115,15 @@ public class Partida {
 			   "      |\n" +
 			   "=========";
 	}
+	
+	public static boolean esPalabraValida(String texto) {
+		if(texto ==null | texto.isEmpty()) 
+			return false;
+		
+		for(int i = 0; i< texto.length(); i++) {
+			if(!Character.isLetter(texto.charAt(i))) return false;
+		}
+		
+		return true;
+	}
 }
